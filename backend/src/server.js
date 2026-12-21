@@ -31,6 +31,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
+app.set('trust proxy', 1);
 
 app.use(
   helmet({
@@ -105,7 +106,9 @@ const PORT = process.env.PORT || 5000;
 const startServer = async () => {
   try {
     await connectDB();
-    await seedDatabase({ skipConnect: true });
+    if (process.env.AUTO_SEED === 'true' || process.env.NODE_ENV !== 'production') {
+      await seedDatabase({ skipConnect: true });
+    }
     app.listen(PORT, () => {
       console.log(`LEXMI STEELS API running on port ${PORT}`);
     });
