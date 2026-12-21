@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-color: #F7F6F2;
+    color: #242424;
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-charcoal px-5 py-2.5 text-sm font-medium text-ivory transition-all duration-200 hover:bg-bronze focus:outline-none focus:ring-2 focus:ring-champagne/60 disabled:opacity-50;
+  }
+
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-champagne px-5 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:bg-bronze focus:outline-none focus:ring-2 focus:ring-champagne/60 disabled:opacity-50;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-charcoal/20 bg-transparent px-5 py-2.5 text-sm font-medium text-charcoal transition-all duration-200 hover:border-charcoal hover:bg-charcoal hover:text-ivory focus:outline-none;
+  }
+
+  .input-luxury {
+    @apply w-full rounded-lg border border-charcoal/15 bg-white px-3.5 py-2.5 text-sm text-charcoal placeholder:text-charcoal/40 focus:border-champagne focus:outline-none focus:ring-2 focus:ring-champagne/20 transition-colors;
+  }
+
+  .card-luxury {
+    @apply rounded-xl border border-charcoal/10 bg-white shadow-card transition-all duration-300;
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #F7F6F2;
+}
+::-webkit-scrollbar-thumb {
+  background: #C9BFA9;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #756047;
+}
